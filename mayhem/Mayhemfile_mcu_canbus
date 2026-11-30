@@ -1,0 +1,14 @@
+project: savantenvs/kalico
+target: mcu_canbus
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/mcu_canbus/testsuite
+
+cmds:
+  # MCU firmware over its CAN transport (src/generic/canserial.c: admin node-id protocol, CAN rx
+  # buffer -> command dispatch); the input file is a list of received CAN frames
+  # (see mayhem/mcu_canbus/fuzz_canhw.c).
+  - cmd: /mayhem/mayhem/out/mcu_canbus @@
+    afl: true
+    timeout: 5

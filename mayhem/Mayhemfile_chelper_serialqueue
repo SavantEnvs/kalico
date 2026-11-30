@@ -1,0 +1,13 @@
+project: savantenvs/kalico
+target: chelper_serialqueue
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/chelper_serialqueue/testsuite
+
+cmds:
+  # Host serial queue receive path (UART and CAN): frame sync, seq/ack handling, receive queue
+  # (klippy/chelper/serialqueue.c), fed through a socketpair.
+  - cmd: /mayhem/mayhem/out/chelper_serialqueue
+    libfuzzer: true
+    timeout: 5

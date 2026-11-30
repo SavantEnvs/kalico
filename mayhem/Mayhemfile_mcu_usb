@@ -1,0 +1,14 @@
+project: savantenvs/kalico
+target: mcu_usb
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/mcu_usb/testsuite
+
+cmds:
+  # MCU firmware over its USB CDC-ACM transport (src/generic/usb_cdc.c: endpoint-0 control
+  # requests, descriptors, line coding, bulk OUT -> command dispatch); the input file is a list
+  # of host USB transactions (see mayhem/mcu_usb/fuzz_usbhw.c).
+  - cmd: /mayhem/mayhem/out/mcu_usb @@
+    afl: true
+    timeout: 5

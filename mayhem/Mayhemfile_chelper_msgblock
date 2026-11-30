@@ -1,0 +1,12 @@
+project: savantenvs/kalico
+target: chelper_msgblock
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/chelper_msgblock/testsuite
+
+cmds:
+  # Host-side MCU->host frame sync, CRC check and VLQ decode (klippy/chelper/msgblock.c).
+  - cmd: /mayhem/mayhem/out/chelper_msgblock
+    libfuzzer: true
+    timeout: 5

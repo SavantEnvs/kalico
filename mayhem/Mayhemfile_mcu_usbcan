@@ -1,0 +1,14 @@
+project: savantenvs/kalico
+target: mcu_usbcan
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/mcu_usbcan/testsuite
+
+cmds:
+  # MCU firmware as a gs_usb USB-to-CAN bridge (src/generic/usb_canbus.c + canserial.c: gs_usb
+  # vendor requests, host frames routed to the local node or the bus, bus frames to the host);
+  # the input file is a list of USB transactions and CAN bus frames (mayhem/mcu_usb/fuzz_usbhw.c).
+  - cmd: /mayhem/mayhem/out/mcu_usbcan @@
+    afl: true
+    timeout: 5

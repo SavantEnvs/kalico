@@ -1,0 +1,13 @@
+project: savantenvs/kalico
+target: mcu_command
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/mcu_command/testsuite
+
+cmds:
+  # Linux-process MCU firmware (command framing, VLQ parser, every command handler); one process
+  # per input, the input file is the host->MCU byte stream (see mayhem/mcu_command/fuzz_console.c).
+  - cmd: /mayhem/mayhem/out/mcu_command @@
+    afl: true
+    timeout: 5
